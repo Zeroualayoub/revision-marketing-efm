@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision Marketing — EFM OFPPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #111827;
+  --bg3: #1a2236;
+  --card: #151d2e;
+  --border: #1e2d47;
+  --accent: #f97316;
+  --accent2: #3b82f6;
+  --accent3: #10b981;
+  --accent4: #a855f7;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --gold: #fbbf24;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,14,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--text2); font-weight: 400; }
+
+.nav-tabs {
+  display: flex; gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--text); background: var(--bg3); }
+.nav-tab.active { color: var(--accent); background: rgba(249,115,22,0.1); }
+
+/* MAIN */
+main { padding-top: 56px; }
+
+/* SECTIONS */
+.section { display: none; padding: 2rem 1rem; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(249,115,22,0.12);
+  border: 1px solid rgba(249,115,22,0.3);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--text2); font-size: 0.95rem; max-width: 500px; margin: 0 auto 2rem; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.hero-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.hero-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hero-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.hero-card h3 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+.hero-card p { font-size: 0.72rem; color: var(--text3); }
+
+/* SECTION TITLE */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+.section-title span { color: var(--accent); }
+.section-sub { color: var(--text3); font-size: 0.82rem; margin-bottom: 1.5rem; }
+
+/* CHAPTER TABS */
+.chapter-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1.5rem;
+}
+.chapter-tab {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.chapter-tab:hover { border-color: var(--accent2); color: var(--accent2); }
+.chapter-tab.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+
+/* NOTION CARDS */
+.notions-grid { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.notion-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.notion-header {
+  padding: 0.9rem 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.notion-header:hover { background: var(--bg3); }
+.notion-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.notion-tag {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-blue { background: rgba(59,130,246,0.15); color: var(--accent2); }
+.tag-orange { background: rgba(249,115,22,0.15); color: var(--accent); }
+.tag-green { background: rgba(16,185,129,0.15); color: var(--accent3); }
+.tag-purple { background: rgba(168,85,247,0.15); color: var(--accent4); }
+.tag-gold { background: rgba(251,191,36,0.15); color: var(--gold); }
+
+.notion-body {
+  display: none;
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.notion-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+.def-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-top: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+.def-text { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+.ex-box {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(249,115,22,0.06);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.8rem;
+  color: var(--text2);
+  font-style: italic;
+}
+.ex-box strong { color: var(--accent); font-style: normal; font-size: 0.7rem; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+.chevron { transition: transform 0.2s; color: var(--text3); font-size: 0.8rem; }
+.chevron.open { transform: rotate(180deg); }
+
+/* CHAPTER BLOCK */
+.chapter-block { display: none; }
+.chapter-block.active { display: block; }
+
+/* CALC SECTION */
+.calc-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.calc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.calc-step {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.step-num {
+  min-width: 28px; height: 28px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+.step-content { flex: 1; }
+.step-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+.step-desc { font-size: 0.78rem; color: var(--text2); line-height: 1.5; }
+.step-desc code {
+  background: var(--bg3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--accent3);
+  font-family: monospace;
+}
+
+.questions-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.q-item { margin-bottom: 0.6rem; }
+.q-item:last-child { margin-bottom: 0; }
+.q-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.2rem; }
+.q-text { font-size: 0.82rem; color: var(--text); font-style: italic; line-height: 1.5; }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+th {
+  background: var(--bg3);
+  padding: 8px 10px;
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+td {
+  padding: 7px 10px;
+  text-align: center;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+tr:hover td { background: var(--bg3); }
+.highlight-row td { background: rgba(16,185,129,0.1) !important; color: var(--accent3) !important; font-weight: 700; }
+.col-result { color: var(--accent3); font-weight: 700; }
+
+/* INTERACTIVE CALC */
+.calc-input-section {
+  background: var(--bg3);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.calc-input-title { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--accent); }
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.input-row input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  width: 100%;
+}
+.input-row input:focus { outline: none; border-color: var(--accent2); }
+.input-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.input-header span { font-size: 0.65rem; text-align: center; color: var(--text3); text-transform: uppercase; }
+.btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #ea6500; }
+.btn-secondary { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+
+.result-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 8px;
+  display: none;
+}
+.result-box.show { display: block; animation: fadeIn 0.3s ease; }
+.result-title { font-size: 0.7rem; text-transform: uppercase; color: var(--accent3); font-weight: 700; margin-bottom: 0.5rem; }
+.result-price { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--accent3); }
+.result-desc { font-size: 0.78rem; color: var(--text2); margin-top: 0.3rem; }
+
+/* GAMME */
+.gamme-visual {
+  background: var(--bg3);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.gamme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.gamme-col {
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gamme-col-header {
+  padding: 6px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+.gamme-col-body { padding: 6px; }
+.gamme-item {
+  padding: 4px 6px;
+  margin-bottom: 3px;
+  background: var(--bg3);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  color: var(--text2);
+  text-align: center;
+}
+.gamme-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+.gamme-arrow::before, .gamme-arrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.dim-card {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.6rem;
+  border-left: 3px solid;
+}
+.dim-card.largeur { border-color: var(--accent2); }
+.dim-card.profondeur { border-color: var(--accent); }
+.dim-card.longueur { border-color: var(--accent3); }
+.dim-title { font-size: 0.78rem; font-weight: 700; margin-bottom: 0.3rem; }
+.dim-def { font-size: 0.75rem; color: var(--text2); margin-bottom: 0.3rem; }
+.dim-formula {
+  font-size: 0.72rem;
+  background: var(--bg3);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--accent3);
+  font-family: monospace;
+}
+
+/* QUESTIONNAIRE */
+.error-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+.error-header {
+  padding: 0.85rem 1rem;
+  display: flex; gap: 0.75rem; align-items: center;
+  cursor: pointer;
+}
+.error-num {
+  min-width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.error-body {
+  display: none;
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.error-body.open { display: block; animation: fadeIn 0.2s; }
+
+.bad-q {
+  padding: 0.6rem 0.75rem;
+  background: rgba(239,68,68,0.08);
+  border-left: 2px solid #ef4444;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.8rem;
+  color: #fca5a5;
+  font-style: italic;
+  margin: 0.6rem 0;
+}
+.bad-q strong { color: #ef4444; font-style: normal; display: block; font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
+.good-q {
+  padding: 0.6rem 0.75rem;
+  background: rgba(16,185,129,0.08);
+  border-left: 2px solid var(--accent3);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.8rem;
+  color: #6ee7b7;
+  margin: 0.6rem 0;
+}
+.good-q strong { color: var(--accent3); font-style: normal; display: block; font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
+.why-box {
+  padding: 0.5rem 0.75rem;
+  background: rgba(251,191,36,0.06);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.78rem;
+  color: #fde68a;
+  margin-top: 0.5rem;
+}
+.why-box strong { color: var(--gold); display: block; font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
+
+/* CAS TEXT SECTION */
+.method-step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+.method-header {
+  padding: 1rem;
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  cursor: pointer;
+}
+.method-num {
+  min-width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.method-info { flex: 1; }
+.method-title { font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 0.2rem; }
+.method-preview { font-size: 0.75rem; color: var(--text3); }
+.method-body {
+  display: none;
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.method-body.open { display: block; animation: fadeIn 0.2s; }
+
+.keywords-list {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+.kw {
+  padding: 3px 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.72rem;
+  color: var(--text2);
+}
+.kw.hot { border-color: var(--accent); color: var(--accent); background: rgba(249,115,22,0.08); }
+
+.exemple-efm {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg3);
+  border-radius: 8px;
+}
+.efm-label { font-size: 0.65rem; text-transform: uppercase; color: var(--accent2); font-weight: 700; margin-bottom: 0.4rem; }
+.efm-extract { font-size: 0.78rem; color: var(--text2); font-style: italic; line-height: 1.5; margin-bottom: 0.5rem; }
+.efm-answer { font-size: 0.78rem; color: var(--accent3); }
+.efm-answer strong { color: var(--accent3); }
+
+.strategy-grid {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.strategy-item {
+  padding: 0.6rem 0.75rem;
+  background: var(--bg3);
+  border-radius: 8px;
+  display: flex; gap: 0.75rem; align-items: flex-start;
+}
+.strategy-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 100px;
+  color: var(--accent);
+}
+.strategy-clue { font-size: 0.78rem; color: var(--text2); }
+
+/* QUIZ */
+.quiz-container { max-width: 700px; }
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.quiz-q { font-size: 0.88rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.5; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+.quiz-opt {
+  padding: 10px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: all 0.2s;
+  text-align: left;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+}
+.quiz-opt:hover:not(.answered) { border-color: var(--accent2); color: var(--text); }
+.quiz-opt.correct { background: rgba(16,185,129,0.12); border-color: var(--accent3); color: var(--accent3); }
+.quiz-opt.wrong { background: rgba(239,68,68,0.08); border-color: #ef4444; color: #fca5a5; }
+.quiz-opt.missed { border-color: var(--accent3); border-style: dashed; }
+.quiz-feedback {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: rgba(16,185,129,0.08); color: #6ee7b7; border-left: 2px solid var(--accent3); }
+.quiz-feedback.nok { background: rgba(239,68,68,0.06); color: #fca5a5; border-left: 2px solid #ef4444; }
+
+.score-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  display: none;
+}
+.score-box.show { display: block; animation: fadeIn 0.3s; }
+.score-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+.score-label { color: var(--text3); font-size: 0.82rem; margin-bottom: 1rem; }
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .input-row { grid-template-columns: 1fr 1fr 1fr; }
+  .gamme-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Marketing<span> EFM</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home')">🏠 Accueil</button>
+    <button class="nav-tab" onclick="showSection('fiches')">📚 Fiches</button>
+    <button class="nav-tab" onclick="showSection('calculs')">🧮 Calculs</button>
+    <button class="nav-tab" onclick="showSection('questionnaire')">📝 Questionnaire</button>
+    <button class="nav-tab" onclick="showSection('cas')">🔍 Lire un cas</button>
+    <button class="nav-tab" onclick="showSection('quiz')">🎯 Quiz</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-badge">OFPPT · M105/M106 · TS Commerce</div>
+    <h1>Révision <span>Marketing</span><br>EFM Final</h1>
+    <p>Toutes les notions, méthodes de calcul et techniques pour réussir ton examen.</p>
+    <div class="hero-grid">
+      <div class="hero-card" onclick="showSection('fiches')">
+        <div class="hero-card-icon">📚</div>
+        <h3>Fiches de révision</h3>
+        <p>Toutes les définitions + exemples</p>
+      </div>
+      <div class="hero-card" onclick="showSection('calculs')">
+        <div class="hero-card-icon">🧮</div>
+        <h3>Méthodes de calcul</h3>
+        <p>Prix psychologique · Gamme</p>
+      </div>
+      <div class="hero-card" onclick="showSection('questionnaire')">
+        <div class="hero-card-icon">📝</div>
+        <h3>Questionnaire</h3>
+        <p>7 types d'erreurs à corriger</p>
+      </div>
+      <div class="hero-card" onclick="showSection('cas')">
+        <div class="hero-card-icon">🔍</div>
+        <h3>Lire un cas</h3>
+        <p>Trouver les bonnes réponses</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FICHES -->
+<div id="fiches" class="section">
+  <div class="section-title">Fiches de <span>révision</span></div>
+  <div class="section-sub">Clique sur une notion pour voir la définition et l'exemple</div>
+
+  <div class="chapter-tabs">
+    <button class="chapter-tab active" onclick="showChapter('bases')">Bases</button>
+    <button class="chapter-tab" onclick="showChapter('comportement')">Comportement</button>
+    <button class="chapter-tab" onclick="showChapter('etude')">Étude marketing</button>
+    <button class="chapter-tab" onclick="showChapter('stp')">STP</button>
+    <button class="chapter-tab" onclick="showChapter('4p')">4P</button>
+  </div>
+
+  <!-- BASES -->
+  <div id="ch-bases" class="chapter-block active">
+    <div class="notions-grid" id="notions-bases"></div>
+  </div>
+  <!-- COMPORTEMENT -->
+  <div id="ch-comportement" class="chapter-block">
+    <div class="notions-grid" id="notions-comportement"></div>
+  </div>
+  <!-- ETUDE -->
+  <div id="ch-etude" class="chapter-block">
+    <div class="notions-grid" id="notions-etude"></div>
+  </div>
+  <!-- STP -->
+  <div id="ch-stp" class="chapter-block">
+    <div class="notions-grid" id="notions-stp"></div>
+  </div>
+  <!-- 4P -->
+  <div id="ch-4p" class="chapter-block">
+    <div class="notions-grid" id="notions-4p"></div>
+  </div>
+</div>
+
+<!-- CALCULS -->
+<div id="calculs" class="section">
+  <div class="section-title">Méthodes de <span>calcul</span></div>
+  <div class="section-sub">Prix psychologique et dimensions de la gamme</div>
+
+  <!-- PRIX PSYCHOLOGIQUE -->
+  <div class="calc-container">
+    <div class="calc-title">📊 Prix psychologique — méthode complète</div>
+
+    <div class="questions-box">
+      <div class="q-item">
+        <div class="q-label">Question 1 — Prix trop cher</div>
+        <div class="q-text">« Au-dessus de quel prix n'achèteriez-vous pas ce produit, estimant qu'il est trop cher ? »</div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Question 2 — Qualité insuffisante</div>
+        <div class="q-text">« En dessous de quel prix n'achèteriez-vous pas ce produit, estimant qu'il est de mauvaise qualité ? »</div>
+      </div>
+    </div>
+
+    <div class="calc-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Calculer % Trop cher cumulé croissant</div>
+        <div class="step-desc">On part du prix le plus bas et on cumule vers le haut.<br>
+        <code>% TC = (nb trop cher ÷ total) × 100</code> — puis on additionne de ligne en ligne en montant.</div>
+      </div>
+    </div>
+
+    <div class="calc-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Calculer % Qualité insuffisante cumulé décroissant</div>
+        <div class="step-desc">On part du prix le plus élevé et on cumule vers le bas.<br>
+        <code>% QI = (nb qualité insuff. ÷ total) × 100</code> — puis on additionne de ligne en ligne en descendant.</div>
+      </div>
+    </div>
+
+    <div class="calc-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Calculer % Acheteurs potentiels</div>
+        <div class="step-desc"><code>% Acheteurs = 100 − % TC cumulé − % QI cumulé</code></div>
+      </div>
+    </div>
+
+    <div class="calc-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Identifier le prix psychologique</div>
+        <div class="step-desc">Le prix psychologique = le prix avec le <strong style="color:var(--accent3)">% acheteurs le plus élevé</strong>.</div>
+      </div>
+    </div>
+
+    <!-- EXEMPLE COLONIA -->
+    <div style="margin-top:1.25rem">
+      <div class="calc-input-title">📌 Exemple corrigé — Pizza COLONIA (EFM réel)</div>
+      <div class="table-wrap">
+        <table id="colonia-table">
+          <thead>
+            <tr>
+              <th>Prix (DH)</th>
+              <th>Trop cher (nb)</th>
+              <th>% TC cumulé ↑</th>
+              <th>Qual. insuff. (nb)</th>
+              <th>% QI cumulé ↓</th>
+              <th>% Acheteurs</th>
+            </tr>
+          </thead>
+          <tbody id="colonia-body"></tbody>
+        </table>
+      </div>
+      <div id="colonia-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- CALCULATEUR INTERACTIF -->
+  <div class="calc-container">
+    <div class="calc-title">🔧 Calculateur interactif</div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-bottom:1rem">Entre les données de ton exercice (jusqu'à 8 lignes de prix)</p>
+
+    <div class="calc-input-section">
+      <div class="input-header">
+        <span>Prix proposé</span>
+        <span>Trop cher (nb)</span>
+        <span>Qual. insuff. (nb)</span>
+      </div>
+      <div id="input-rows"></div>
+      <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="calculatePP()">Calculer</button>
+        <button class="btn btn-secondary" onclick="clearCalc()">Effacer</button>
+      </div>
+    </div>
+    <div id="calc-result-table" style="margin-top:1rem"></div>
+    <div id="calc-result-box" class="result-box"></div>
+  </div>
+
+  <!-- GAMME -->
+  <div class="calc-container">
+    <div class="calc-title">📦 Dimensions de la gamme</div>
+
+    <div class="dim-card largeur">
+      <div class="dim-title" style="color:var(--accent2)">Largeur</div>
+      <div class="dim-def">Nombre de lignes de produits différentes</div>
+      <div class="dim-formula">Largeur = nombre de catégories / lignes</div>
+    </div>
+    <div class="dim-card profondeur">
+      <div class="dim-title" style="color:var(--accent)">Profondeur</div>
+      <div class="dim-def">Nombre de produits dans chaque ligne</div>
+      <div class="dim-formula">Profondeur = nb produits par ligne (peut varier)</div>
+    </div>
+    <div class="dim-card longueur">
+      <div class="dim-title" style="color:var(--accent3)">Longueur (étendue)</div>
+      <div class="dim-def">Nombre total de tous les produits de la gamme</div>
+      <div class="dim-formula">Longueur = somme de toutes les profondeurs</div>
+    </div>
+
+    <div class="gamme-visual">
+      <div style="font-size:0.75rem;color:var(--text3);margin-bottom:0.5rem">Exemple — Gamme COLGATE (EFM réel)</div>
+      <div class="gamme-grid">
+        <div class="gamme-col">
+          <div class="gamme-col-header" style="background:rgba(59,130,246,0.15);color:var(--accent2)">Hygiène dentaire</div>
+          <div class="gamme-col-body">
+            <div class="gamme-item">Dentifrices</div>
+            <div class="gamme-item">Brosses à dents</div>
+            <div class="gamme-item">Blanchiment</div>
+            <div class="gamme-item">Fil dentaire</div>
+            <div class="gamme-item">Spécialisés</div>
+          </div>
+        </div>
+        <div class="gamme-col">
+          <div class="gamme-col-header" style="background:rgba(249,115,22,0.15);color:var(--accent)">Soins corporels</div>
+          <div class="gamme-col-body">
+            <div class="gamme-item">Déodorants</div>
+            <div class="gamme-item">Pains de savon</div>
+            <div class="gamme-item">Gels douche</div>
+            <div class="gamme-item">Savon mains</div>
+            <div class="gamme-item">Soins hommes</div>
+          </div>
+        </div>
+        <div class="gamme-col">
+          <div class="gamme-col-header" style="background:rgba(16,185,129,0.15);color:var(--accent3)">Entretien maison</div>
+          <div class="gamme-col-body">
+            <div class="gamme-item">Détergents vaisselle</div>
+            <div class="gamme-item">Détergent liquide</div>
+            <div class="gamme-item">Nettoyants ménagers</div>
+            <div class="gamme-item">Lingettes</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+        <div style="font-size:0.78rem"><span style="color:var(--accent2);font-weight:700">Largeur</span> = 5 lignes</div>
+        <div style="font-size:0.78rem"><span style="color:var(--accent);font-weight:700">Profondeur max</span> = 5 produits</div>
+        <div style="font-size:0.78rem"><span style="color:var(--accent3);font-weight:700">Longueur</span> = 5+5+4+2+2 = 18 produits</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONNAIRE -->
+<div id="questionnaire" class="section">
+  <div class="section-title">Corriger un <span>questionnaire</span></div>
+  <div class="section-sub">7 types d'erreurs à connaître · Exemples tirés des EFMs réels</div>
+
+  <div class="calc-container" style="margin-bottom:1rem">
+    <div class="calc-title">📋 Méthode en 3 étapes</div>
+    <div class="calc-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Identifier le type d'erreur</div>
+        <div class="step-desc">Lire la question et repérer : est-ce ouvert ? double ? ambigu ? suggestif ? modalités incomplètes ?</div>
+      </div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Nommer l'erreur précisément</div>
+        <div class="step-desc">Utiliser le nom exact : "question ouverte", "double question", "question suggestive", etc.</div>
+      </div>
+    </div>
+    <div class="calc-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Proposer la correction</div>
+        <div class="step-desc">Réécrire la question corrigée avec les bonnes modalités de réponse.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="errors-list"></div>
+</div>
+
+<!-- CAS -->
+<div id="cas" class="section">
+  <div class="section-title">Lire un <span>cas d'entreprise</span></div>
+  <div class="section-sub">Comment extraire les bonnes réponses directement du texte</div>
+  <div id="methods-list"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="section-title">Quiz <span>d'entraînement</span></div>
+  <div class="section-sub">Questions tirées des vrais EFMs OFPPT</div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+  </div>
+
+  <div class="quiz-container" id="quiz-container"></div>
+  <div class="score-box" id="score-box">
+    <div class="score-num" id="score-num">0/0</div>
+    <div class="score-label">Score final</div>
+    <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:0.5rem">Recommencer</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ============ NAVIGATION ============
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,fiches:1,calculs:2,questionnaire:3,cas:4,quiz:5};
+  tabs[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showChapter(ch) {
+  document.querySelectorAll('.chapter-block').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.chapter-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ch-'+ch).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleCard(el) {
+  const body = el.nextElementSibling;
+  const chevron = el.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ============ NOTIONS DATA ============
+const notions = {
+  bases: [
+    { title:"Marketing", tag:"Bases", tagClass:"tag-blue",
+      def:"Ensemble des méthodes et actions utilisées par l'entreprise pour comprendre les besoins des consommateurs, adapter son offre, construire une image de marque et atteindre ses objectifs commerciaux.",
+      ex:"Une marque de vêtements observe que les jeunes veulent des habits simples et pas chers, puis adapte ses produits, ses prix et sa communication en conséquence." },
+    { title:"Besoin", tag:"Bases", tagClass:"tag-blue",
+      def:"État de manque ressenti par une personne. Le besoin est le point de départ de tout acte d'achat.",
+      ex:"Avoir faim, avoir besoin de transport, vouloir être en sécurité." },
+    { title:"Désir", tag:"Bases", tagClass:"tag-blue",
+      def:"Façon précise et personnelle choisie pour satisfaire un besoin. Le désir est influencé par la culture, la personnalité et l'environnement.",
+      ex:"Besoin de se nourrir → désir de pizza, de tajine ou de sushi selon la personne." },
+    { title:"Demande", tag:"Bases", tagClass:"tag-blue",
+      def:"Désir soutenu par le pouvoir d'achat. Ce n'est pas parce qu'on veut quelque chose qu'on peut l'acheter.",
+      ex:"Aimer un iPhone ne suffit pas ; il faut aussi avoir l'argent pour l'acheter." },
+    { title:"Marché", tag:"Bases", tagClass:"tag-blue",
+      def:"Ensemble des clients capables et désireux d'acheter un produit ou un service. Le marché regroupe l'offre, la demande et les intermédiaires.",
+      ex:"Toutes les personnes qui veulent et peuvent acheter des chaussures de sport forment le marché du sport." },
+    { title:"Produit", tag:"Bases", tagClass:"tag-blue",
+      def:"Bien ou service proposé sur le marché pour satisfaire un besoin. Peut être tangible (une bouteille) ou intangible (une assurance).",
+      ex:"Une bouteille d'eau, une assurance maladie, un abonnement internet." },
+    { title:"Optique production", tag:"Logiques", tagClass:"tag-orange",
+      def:"L'entreprise se concentre surtout sur la production. Elle pense que si elle produit bien et beaucoup, les clients achèteront. Applicable quand la demande est supérieure à l'offre.",
+      ex:"Un produit rare se vend facilement sans effort de marketing — l'entreprise pense d'abord à produire plus." },
+    { title:"Optique marketing", tag:"Logiques", tagClass:"tag-orange",
+      def:"L'entreprise part des besoins des consommateurs pour concevoir ses produits et sa stratégie. Applicable quand l'offre est supérieure à la demande (marché concurrentiel).",
+      ex:"Plusieurs marques vendent le même produit → il faut mieux comprendre le client pour se différencier." },
+    { title:"B2C (Business to Consumer)", tag:"Types", tagClass:"tag-purple",
+      def:"Marketing d'entreprise à consommateur final. L'entreprise vend directement au particulier.",
+      ex:"Carrefour vend des produits alimentaires à un client individuel." },
+    { title:"B2B (Business to Business)", tag:"Types", tagClass:"tag-purple",
+      def:"Marketing d'entreprise à entreprise. Les clients sont des professionnels ou des organisations.",
+      ex:"Une société de logiciels vend un programme de gestion à une banque." },
+    { title:"H2H (Human to Human)", tag:"Types", tagClass:"tag-purple",
+      def:"Marketing appliqué à des domaines non marchands ou humains. Vise à changer des comportements ou sensibiliser.",
+      ex:"Campagne contre le tabagisme, campagne pour encourager la lecture scolaire." },
+  ],
+  comportement: [
+    { title:"Besoins selon Maslow (5 niveaux)", tag:"Maslow", tagClass:"tag-orange",
+      def:"Les besoins sont hiérarchisés. On ne cherche à satisfaire un niveau supérieur que quand le précédent est satisfait : (1) Physiologiques (manger, dormir) → (2) Sécurité (protection, stabilité) → (3) Appartenance (amour, groupe) → (4) Estime (respect, reconnaissance) → (5) Accomplissement (réalisation de soi).",
+      ex:"Une personne cherche d'abord à manger et se protéger avant de chercher le prestige ou la réussite personnelle." },
+    { title:"Facteurs culturels", tag:"Facteurs", tagClass:"tag-blue",
+      def:"Éléments liés à la culture, aux croyances, aux traditions et au groupe social d'appartenance. Ce sont les facteurs les plus profonds et les plus durables.",
+      ex:"Les habitudes alimentaires changent selon le pays, la religion ou la région (ex : pas de porc dans certaines cultures)." },
+    { title:"Facteurs sociaux", tag:"Facteurs", tagClass:"tag-blue",
+      def:"Influence de la famille, des amis, des groupes de référence et du statut social sur les décisions d'achat.",
+      ex:"Un étudiant achète une marque de vêtements parce que ses amis la portent (pression du groupe)." },
+    { title:"Facteurs personnels", tag:"Facteurs", tagClass:"tag-blue",
+      def:"Éléments propres à la personne : âge, revenu, profession, style de vie, situation familiale. Ces facteurs évoluent au fil du temps.",
+      ex:"Un jeune de 20 ans n'achète pas les mêmes produits qu'une personne de 50 ans, même avec le même revenu." },
+    { title:"Facteurs psychologiques", tag:"Facteurs", tagClass:"tag-blue",
+      def:"Éléments mentaux qui influencent la décision d'achat : motivation, perception, apprentissage, croyances et attitudes.",
+      ex:"Deux personnes voient la même publicité et réagissent différemment selon leurs croyances et leur état d'esprit." },
+    { title:"Motivation hédoniste", tag:"Motivation", tagClass:"tag-orange",
+      def:"Achat motivé par la recherche du plaisir personnel, du bien-être, de la satisfaction immédiate.",
+      ex:"Acheter du chocolat par gourmandise, s'offrir un massage pour se détendre." },
+    { title:"Motivation oblative", tag:"Motivation", tagClass:"tag-orange",
+      def:"Achat motivé par l'envie de faire plaisir à quelqu'un d'autre, de donner ou d'offrir.",
+      ex:"Acheter un jouet pour son enfant, offrir des fleurs à sa mère." },
+    { title:"Motivation d'auto-expression", tag:"Motivation", tagClass:"tag-orange",
+      def:"Achat motivé par l'envie d'affirmer son identité, son statut ou sa personnalité à travers ce qu'on achète.",
+      ex:"Acheter des baskets de marque pour affirmer son style, conduire une voiture de prestige pour montrer sa réussite." },
+    { title:"Frein d'achat — Peur", tag:"Freins", tagClass:"tag-purple",
+      def:"Inquiétude réelle ou imaginaire qui bloque l'achat. La peur peut être liée au produit, à son utilisation, ou à ses conséquences.",
+      ex:"Ne pas acheter un appareil électronique parce qu'on a peur de ne pas savoir l'utiliser." },
+    { title:"Frein d'achat — Inhibition", tag:"Freins", tagClass:"tag-purple",
+      def:"Blocage psychologique ou sentiment de culpabilité qui empêche l'achat, même si on en a envie.",
+      ex:"Ne pas s'acheter un vêtement cher parce qu'on se sent coupable de dépenser autant pour soi." },
+    { title:"Processus d'achat (5 étapes)", tag:"Processus", tagClass:"tag-green",
+      def:"Chemin suivi par le consommateur : (1) Identification du besoin → (2) Recherche d'informations → (3) Évaluation des alternatives → (4) Décision d'achat → (5) Sentiment post-achat (satisfaction ou insatisfaction).",
+      ex:"Une personne réalise qu'elle a besoin d'un ordinateur, compare les marques en ligne, choisit, achète, puis évalue si elle est satisfaite." },
+    { title:"Rôles dans l'achat", tag:"Processus", tagClass:"tag-green",
+      def:"Plusieurs personnes peuvent intervenir dans une même décision : Initiateur (exprime le besoin) · Influenceur (conseille) · Décideur (prend la décision) · Acheteur (paie effectivement) · Utilisateur (utilise le produit).",
+      ex:"L'enfant demande un jouet (initiateur), la mère décide (décideur), le père paie (acheteur), l'enfant joue (utilisateur)." },
+  ],
+  etude: [
+    { title:"Étude marketing", tag:"Étude", tagClass:"tag-purple",
+      def:"Collecte et analyse d'informations pour mieux comprendre le marché et prendre de meilleures décisions. Porte sur les concurrents, les besoins des clients, les prix du marché et les canaux de distribution.",
+      ex:"Avant de lancer une nouvelle boisson, une entreprise étudie les habitudes de consommation, les prix pratiqués et les concurrents présents." },
+    { title:"Source primaire", tag:"Sources", tagClass:"tag-blue",
+      def:"Information collectée directement et spécialement pour l'étude en cours. Elle n'existait pas avant. Plus coûteuse mais plus précise et adaptée.",
+      ex:"Réaliser un sondage auprès de 200 clients pour connaître leurs préférences." },
+    { title:"Source secondaire", tag:"Sources", tagClass:"tag-blue",
+      def:"Information déjà existante, collectée dans un autre but. Moins coûteuse mais parfois moins précise ou moins récente.",
+      ex:"Utiliser des statistiques du HCP, des rapports de la Banque Mondiale, ou des données internes de l'entreprise." },
+    { title:"Étude qualitative", tag:"Méthodes", tagClass:"tag-orange",
+      def:"Étude qui cherche à comprendre le POURQUOI des comportements. Peu de personnes interrogées mais en profondeur. Méthodes : entretien individuel, focus group (réunion de groupe).",
+      ex:"Organiser une réunion avec 8 consommateurs pour comprendre pourquoi ils abandonnent un produit." },
+    { title:"Étude quantitative", tag:"Méthodes", tagClass:"tag-orange",
+      def:"Étude qui cherche à mesurer et chiffrer : COMBIEN de personnes pensent quoi. Grand échantillon, résultats statistiques. Méthode principale : questionnaire.",
+      ex:"Sondage auprès de 500 personnes pour savoir que 67% préfèrent le conditionnement en verre." },
+    { title:"Questionnaire", tag:"Questionnaire", tagClass:"tag-green",
+      def:"Document qui regroupe les questions posées à un échantillon de personnes dans le cadre d'une étude quantitative.",
+      ex:"Formulaire Google ou feuille papier utilisée dans une enquête de satisfaction client." },
+    { title:"Échantillon", tag:"Questionnaire", tagClass:"tag-green",
+      def:"Partie représentative de la population totale que l'on interroge dans l'étude. Doit représenter l'ensemble de la population visée.",
+      ex:"Interroger 200 étudiants pour représenter l'ensemble des étudiants d'un campus." },
+    { title:"Question fermée dichotomique", tag:"Types de questions", tagClass:"tag-gold",
+      def:"Question avec seulement deux réponses possibles. Simple et rapide à traiter.",
+      ex:"'Avez-vous déjà acheté ce produit ?' → Oui / Non" },
+    { title:"Question à choix multiple (QCM)", tag:"Types de questions", tagClass:"tag-gold",
+      def:"Question avec plusieurs réponses proposées. Le répondant choisit une ou plusieurs réponses parmi les options.",
+      ex:"'Quels réseaux sociaux utilisez-vous ?' → □ Instagram  □ TikTok  □ Facebook  □ LinkedIn" },
+    { title:"Question ouverte", tag:"Types de questions", tagClass:"tag-gold",
+      def:"Question où la personne répond librement, sans réponses proposées. Utile pour recueillir des opinions, mais difficile à traiter statistiquement.",
+      ex:"'Pourquoi préférez-vous cette marque ?' → réponse libre du répondant." },
+  ],
+  stp: [
+    { title:"Segmentation", tag:"S — Segmentation", tagClass:"tag-blue",
+      def:"Découpage du marché en groupes homogènes de consommateurs ayant des besoins, des comportements ou des caractéristiques proches. C'est la première étape de la démarche STP.",
+      ex:"Une marque de sport sépare son marché en 3 segments : adolescents, femmes sportives actives, et seniors." },
+    { title:"Segment de marché", tag:"S — Segmentation", tagClass:"tag-blue",
+      def:"Groupe de clients identifiés par la segmentation, ayant des besoins et comportements suffisamment proches pour recevoir la même offre.",
+      ex:"Les étudiants qui cherchent un téléphone performant mais pas cher forment un segment spécifique." },
+    { title:"Critères géographiques", tag:"Critères de segmentation", tagClass:"tag-blue",
+      def:"Critères liés au lieu de résidence ou d'activité : ville, région, pays, climat.",
+      ex:"Vendre des vêtements chauds dans des régions froides, des produits d'argan au Maroc et à l'international." },
+    { title:"Critères socio-démographiques", tag:"Critères de segmentation", tagClass:"tag-blue",
+      def:"Critères liés au profil social et démographique : âge, sexe, revenu, niveau d'études, taille du foyer, profession.",
+      ex:"Cibler les 18-25 ans avec un abonnement étudiant moins cher que le tarif normal." },
+    { title:"Critères psychographiques", tag:"Critères de segmentation", tagClass:"tag-blue",
+      def:"Critères liés au style de vie, aux valeurs et à la personnalité du consommateur.",
+      ex:"Consommateurs sportifs, écologiques, traditionnels, aventuriers — chacun a des attentes différentes." },
+    { title:"Critères comportementaux", tag:"Critères de segmentation", tagClass:"tag-blue",
+      def:"Critères liés au comportement d'achat : fréquence d'utilisation, fidélité à la marque, quantité achetée, occasion d'achat.",
+      ex:"Segmenter entre clients fidèles (achètent souvent) et clients occasionnels (achètent rarement)." },
+    { title:"Ciblage", tag:"C — Ciblage", tagClass:"tag-orange",
+      def:"Choix du ou des segments que l'entreprise décide de servir après avoir réalisé la segmentation. C'est la deuxième étape du STP.",
+      ex:"Une marque de mode choisit de s'adresser uniquement aux jeunes actifs urbains de 25-35 ans." },
+    { title:"Ciblage indifférencié", tag:"C — Ciblage", tagClass:"tag-orange",
+      def:"L'entreprise propose une seule et même offre à l'ensemble du marché, sans tenir compte des différences entre segments.",
+      ex:"Vendre le même sel pour tout le monde — pas de différenciation, produit universel." },
+    { title:"Ciblage différencié", tag:"C — Ciblage", tagClass:"tag-orange",
+      def:"L'entreprise s'adresse à plusieurs segments avec une offre adaptée et spécifique pour chacun.",
+      ex:"Une marque auto propose un modèle low-cost pour étudiants, un familial pour parents, et un premium pour cadres." },
+    { title:"Ciblage concentré (niche)", tag:"C — Ciblage", tagClass:"tag-orange",
+      def:"L'entreprise se concentre sur un seul segment ou une niche très précise, et y consacre toute son énergie.",
+      ex:"Une marque ne vend que des montres de luxe pour cadres supérieurs — segment unique, offre unique." },
+    { title:"Positionnement", tag:"P — Positionnement", tagClass:"tag-green",
+      def:"Place que l'entreprise veut occuper dans l'esprit de la cible par rapport aux concurrents. 3 questions clés : (1) Qu'apporte le produit de spécifique ? (2) En quoi est-il différent des concurrents ? (3) Quelle promesse garder dans la mémoire du client ?",
+      ex:"'La marque la plus économique' / 'La marque premium et exclusive' / 'La marque la plus naturelle du Maroc'." },
+    { title:"Avantage distinctif", tag:"P — Positionnement", tagClass:"tag-green",
+      def:"Point fort unique qui différencie le produit de la concurrence et qui est perçu comme tel par les clients. C'est le fondement du positionnement.",
+      ex:"Meilleur prix, meilleure qualité, design original, service client rapide, origine locale certifiée." },
+  ],
+  "4p": [
+    { title:"Marketing Mix (4P) — Plan de marchéage", tag:"Mix", tagClass:"tag-gold",
+      def:"Ensemble des 4 variables contrôlables par l'entreprise pour agir sur le marché : Produit (P1), Prix (P2), Distribution/Place (P3), Communication/Promotion (P4). Toutes ces décisions doivent être cohérentes entre elles.",
+      ex:"Nike : produit de qualité (P1), prix premium (P2), distribution sélective (P3), publicité massive et sponsoring (P4)." },
+    { title:"Politique de produit — Marque", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Nom, signe, symbole ou design permettant d'identifier les produits d'une entreprise et de les distinguer des concurrents.",
+      ex:"Nike, Samsung, Coca-Cola, Marjane — des noms qui évoquent immédiatement une image précise." },
+    { title:"Politique de produit — Conditionnement", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Emballage et présentation physique du produit. Il protège le produit, l'identifie et peut être un argument de vente.",
+      ex:"Bouteille en verre pour une eau premium, sachet refermable pour les céréales, boîte cadeau pour les cosmétiques." },
+    { title:"Politique de produit — Qualité", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Capacité du produit à satisfaire les besoins du client de manière durable et fiable.",
+      ex:"Un téléphone qui ne tombe pas en panne, résiste aux chocs et fonctionne rapidement = qualité perçue élevée." },
+    { title:"Gamme de produits", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Ensemble des produits d'une même entreprise destinés à satisfaire le même type de besoin. La gamme se caractérise par sa largeur, sa profondeur et sa longueur.",
+      ex:"Une marque de shampoing propose une gamme anti-chute, une gamme hydratante et une gamme pour cheveux gras." },
+    { title:"Produits de la gamme — Rôles", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Leaders : produits phares, gros volume de ventes. D'avenir : produits qui deviendront importants. Tactiques : réponse à la concurrence. D'appel : attirent le client par un prix bas.",
+      ex:"Produit d'appel : un article très connu vendu à petit prix pour faire entrer le client en magasin." },
+    { title:"Cycle de vie du produit", tag:"P1 — Produit", tagClass:"tag-blue",
+      def:"Étapes de la vie commerciale d'un produit : (1) Lancement (ventes faibles, coûts élevés) → (2) Croissance (ventes en hausse) → (3) Maturité (ventes stables, forte concurrence) → (4) Déclin (ventes en baisse).",
+      ex:"Un nouveau smartphone sort (lancement), devient populaire (croissance), se stabilise (maturité), puis est remplacé par un nouveau modèle (déclin)." },
+    { title:"Stratégie d'écrémage", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"Fixer un prix élevé, au-dessus de la concurrence. Objectif : image forte, haut de gamme, marge importante. Utilisée surtout au lancement d'un produit innovant ou premium.",
+      ex:"Un nouveau smartphone premium lancé à 1500 DH alors que la moyenne du marché est à 800 DH." },
+    { title:"Stratégie de pénétration", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"Fixer un prix bas pour entrer rapidement sur le marché, attirer vite les clients et gagner des parts de marché. Objectif : volume de ventes élevé.",
+      ex:"Une nouvelle plateforme de streaming lance un abonnement à 20 DH/mois pour conquérir rapidement des abonnés." },
+    { title:"Stratégie d'alignement", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"Fixer un prix proche de celui des concurrents pour rester dans la norme du marché. Ni trop cher, ni trop bas.",
+      ex:"Une nouvelle marque de café vend son paquet au même prix que Nescafé et Folgers." },
+    { title:"Différenciation des prix", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"Fixer des prix différents selon les segments de clientèle, les canaux de vente, les zones géographiques ou les moments.",
+      ex:"Prix étudiant réduit, tarif premium, prix différent en ligne vs en magasin, prix selon la saison." },
+    { title:"Prix psychologique", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"Prix que les consommateurs jugent le plus acceptable par rapport à l'image du produit. Déterminé par une enquête avec 2 questions (trop cher / qualité insuffisante). C'est le prix avec le % d'acheteurs le plus élevé.",
+      ex:"Dans une enquête, 1600 DH donne 42% d'acheteurs potentiels — c'est le prix psychologique car c'est le maximum d'acheteurs." },
+    { title:"Facteurs de fixation du prix", tag:"P2 — Prix", tagClass:"tag-orange",
+      def:"5 facteurs à prendre en compte : (1) Demande du marché, (2) Coûts de production, (3) Concurrence, (4) Objectifs de l'entreprise, (5) Réglementation en vigueur.",
+      ex:"Un produit coûteux à fabriquer ne peut pas être vendu trop bas — les coûts fixent un plancher de prix." },
+    { title:"Commerce de gros et de détail", tag:"P3 — Distribution", tagClass:"tag-green",
+      def:"Commerce de gros : acheter en grande quantité pour revendre à d'autres commerçants. Commerce de détail : vendre en petites quantités au consommateur final.",
+      ex:"Un grossiste vend des cartons de boissons aux épiceries (gros). L'épicier vend une bouteille au client (détail)." },
+    { title:"Merchandising", tag:"P3 — Distribution", tagClass:"tag-green",
+      def:"Manière de présenter et d'organiser les produits dans le lieu de vente pour maximiser les ventes. Inclut l'emplacement, la mise en avant et la présentation visuelle.",
+      ex:"Mettre les produits les plus vendus à hauteur des yeux, placer les promotions à l'entrée du magasin." },
+    { title:"PLV (Publicité sur Lieu de Vente)", tag:"P3 — Distribution", tagClass:"tag-green",
+      def:"Supports publicitaires installés directement dans le point de vente pour attirer l'attention sur un produit ou une promotion.",
+      ex:"Affiche géante, stop-rayon, présentoir promotionnel, écran digital dans un supermarché." },
+    { title:"Publicité", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Action de communication payante, non personnelle, diffusée via des médias (TV, radio, presse, affichage, internet) pour faire connaître et promouvoir un produit ou une marque.",
+      ex:"Spot TV pour le lancement d'un nouveau produit, bannière Instagram pour une promotion." },
+    { title:"Promotion des ventes", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Actions à court terme pour stimuler l'achat immédiat. Objectif : déclencher l'acte d'achat rapidement.",
+      ex:"Réduction de prix, lot promotionnel, jeu concours, offre 2 pour 1, bon de réduction." },
+    { title:"Parrainage / Sponsoring", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Soutien financier ou matériel apporté à un événement ou une personne, en échange d'une visibilité de la marque.",
+      ex:"Une marque finance un tournoi sportif et affiche son logo partout dans le stade." },
+    { title:"Mécénat", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Soutien à une cause culturelle, sociale ou humanitaire sans objectif commercial direct. L'entreprise agit par altruisme et améliore son image.",
+      ex:"Une entreprise finance la restauration d'un monument historique ou soutient une association caritative." },
+    { title:"Marketing direct", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Communication personnalisée et interactive, adressée directement à un individu ciblé. Permet une réponse directe du client.",
+      ex:"SMS promotionnel personnalisé, e-mail avec le prénom du client, appel téléphonique commercial ciblé." },
+    { title:"Storytelling", tag:"P4 — Communication", tagClass:"tag-purple",
+      def:"Technique qui consiste à raconter l'histoire de la marque, ses valeurs et son identité pour créer un lien émotionnel fort avec les consommateurs.",
+      ex:"BIODINA raconte l'histoire de ses coopératives locales et de l'agriculture marocaine pour valoriser ses produits." },
+  ]
+};
+
+function buildNotions() {
+  Object.entries(notions).forEach(([ch, items]) => {
+    const container = document.getElementById('notions-'+ch);
+    items.forEach((n, i) => {
+      const card = document.createElement('div');
+      card.className = 'notion-card';
+      card.innerHTML = `
+        <div class="notion-header" onclick="toggleCard(this)">
+          <div style="display:flex;align-items:center;gap:0.6rem;flex:1">
+            <span class="notion-title">${n.title}</span>
+            <span class="notion-tag ${n.tagClass}">${n.tag}</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="notion-body">
+          <div class="def-label">Définition</div>
+          <div class="def-text">${n.def}</div>
+          <div class="ex-box"><strong>Exemple</strong>${n.ex}</div>
+        </div>`;
+      container.appendChild(card);
+    });
+  });
+}
+
+// ============ PRIX PSYCHOLOGIQUE ============
+const coloniaData = [
+  {prix:10, tc:0, qi:430},
+  {prix:20, tc:0, qi:280},
+  {prix:30, tc:70, qi:200},
+  {prix:40, tc:110, qi:70},
+  {prix:50, tc:170, qi:20},
+  {prix:60, tc:240, qi:0},
+  {prix:70, tc:330, qi:0},
+  {prix:80, tc:80, qi:0},
+];
+const total = 1000;
+
+function buildColoniaTable() {
+  // cumulatifs
+  let tcCum = 0, qiCumArr = [];
+  let qiCum = 0;
+  for(let i = coloniaData.length-1; i>=0; i--) {
+    qiCum += coloniaData[i].qi;
+    qiCumArr[i] = qiCum;
+  }
+
+  let maxAch = -1, maxPrice = 0;
+  const tbody = document.getElementById('colonia-body');
+  tbody.innerHTML = '';
+
+  coloniaData.forEach((row, i) => {
+    tcCum += row.tc;
+    const pctTC = Math.round(tcCum/total*100);
+    const pctQI = Math.round(qiCumArr[i]/total*100);
+    const pctAch = 100 - pctTC - pctQI;
+    if(pctAch > maxAch) { maxAch = pctAch; maxPrice = row.prix; }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${row.prix} DH</td><td>${row.tc}</td><td>${pctTC}%</td><td>${row.qi}</td><td>${pctQI}%</td><td class="col-result">${pctAch > 0 ? pctAch+'%' : '—'}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Highlight best row
+  tbody.querySelectorAll('tr').forEach(tr => {
+    if(tr.cells[0].textContent === maxPrice+' DH') tr.classList.add('highlight-row');
+  });
+
+  const res = document.getElementById('colonia-result');
+  res.innerHTML = `<div class="result-title">Prix psychologique</div><div class="result-price">${maxPrice} DH</div><div class="result-desc">C'est le prix avec le % d'acheteurs le plus élevé (${maxAch}%)</div>`;
+  res.classList.add('show');
+}
+
+// Init input rows
+function buildInputRows() {
+  const container = document.getElementById('input-rows');
+  container.innerHTML = '';
+  for(let i=0;i<8;i++){
+    const div = document.createElement('div');
+    div.className = 'input-row';
+    div.innerHTML = `<input type="number" id="p${i}" placeholder="Prix"><input type="number" id="tc${i}" placeholder="0"><input type="number" id="qi${i}" placeholder="0">`;
+    container.appendChild(div);
+  }
+}
+
+function calculatePP() {
+  const rows = [];
+  for(let i=0;i<8;i++){
+    const p = parseFloat(document.getElementById('p'+i).value);
+    const tc = parseFloat(document.getElementById('tc'+i).value)||0;
+    const qi = parseFloat(document.getElementById('qi'+i).value)||0;
+    if(!isNaN(p) && p>0) rows.push({prix:p,tc,qi});
+  }
+  if(rows.length < 2) { alert('Entre au moins 2 lignes de prix'); return; }
+
+  rows.sort((a,b)=>a.prix-b.prix);
+  const tot = rows.reduce((s,r)=>s+r.tc,0) || rows.reduce((s,r)=>s+r.qi,0);
+  const totalVal = rows.reduce((s,r)=>s+r.tc,0);
+
+  let qiCumArr = [], qiCum = 0;
+  for(let i=rows.length-1;i>=0;i--){
+    qiCum+=rows[i].qi; qiCumArr[i]=qiCum;
+  }
+  let tcCum=0, maxAch=-999, maxPrice=0;
+  let tableHTML = `<div class="table-wrap"><table><thead><tr><th>Prix</th><th>Trop cher</th><th>% TC cumulé ↑</th><th>Qual. insuff.</th><th>% QI cumulé ↓</th><th>% Acheteurs</th></tr></thead><tbody>`;
+
+  rows.forEach((row,i)=>{
+    tcCum+=row.tc;
+    const pctTC = Math.round(tcCum/totalVal*100);
+    const pctQI = Math.round(qiCumArr[i]/qiCum*100);
+    const pctAch = 100-pctTC-pctQI;
+    if(pctAch>maxAch){maxAch=pctAch;maxPrice=row.prix;}
+    const hl = '';
+    tableHTML+=`<tr><td>${row.prix}</td><td>${row.tc}</td><td>${pctTC}%</td><td>${row.qi}</td><td>${pctQI}%</td><td class="col-result">${pctAch>0?pctAch+'%':'—'}</td></tr>`;
+  });
+  tableHTML+='</tbody></table></div>';
+
+  document.getElementById('calc-result-table').innerHTML=tableHTML;
+  const res=document.getElementById('calc-result-box');
+  res.innerHTML=`<div class="result-title">Prix psychologique</div><div class="result-price">${maxPrice}</div><div class="result-desc">% acheteurs le plus élevé : ${maxAch}%</div>`;
+  res.classList.add('show');
+}
+
+function clearCalc(){
+  buildInputRows();
+  document.getElementById('calc-result-table').innerHTML='';
+  document.getElementById('calc-result-box').classList.remove('show');
+}
+
+// ============ ERREURS QUESTIONNAIRE ============
+const errors = [
+  { num:"1", color:"#ef4444", bg:"rgba(239,68,68,0.12)",
+    title:"Question ouverte sur données chiffrées",
+    bad:'"Quel âge avez-vous ?" ou "Quel est votre revenu ?"',
+    why:"Les réponses ouvertes chiffrées sont impossibles à traiter statistiquement. Chacun répond un nombre différent.",
+    good:'"Dans quelle tranche d\'âge vous situez-vous ?\n□ Moins de 18 ans  □ 18-25 ans  □ 26-35 ans  □ Plus de 35 ans"' },
+  { num:"2", color:"#f97316", bg:"rgba(249,115,22,0.12)",
+    title:"Double question en une",
+    bad:'"Achetez-vous du yaourt bio pour le prestige ou pour le mode de vie ?" Oui / Non',
+    why:"Le Oui/Non est ambigu : oui au prestige ? au mode de vie ? aux deux ? Impossible à interpréter.",
+    good:'Séparer en 2 questions : "Achetez-vous du yaourt bio pour le prestige ?" Oui/Non\nET "Achetez-vous du yaourt bio pour votre mode de vie ?" Oui/Non' },
+  { num:"3", color:"#fbbf24", bg:"rgba(251,191,36,0.12)",
+    title:"Question à double négation / suggestive",
+    bad:'"Ne pensez-vous pas qu\'il ne serait pas aisé d\'en acheter avant d\'en connaître la composition ?"',
+    why:"Incompréhensible + oriente la réponse vers ce que le chercheur veut entendre. Question biaisée.",
+    good:'"Avez-vous besoin de connaître la composition d\'un produit avant de l\'acheter ?" Oui / Non' },
+  { num:"4", color:"#a855f7", bg:"rgba(168,85,247,0.12)",
+    title:"Modalités incomplètes ou non exhaustives",
+    bad:'"Combien de fois par an consommez-vous du yaourt ?\n1 fois  /  12 fois  /  24 fois"',
+    why:"Que faire si quelqu'un consomme 6 fois, 3 fois, ou jamais ? Les modalités ne couvrent pas toutes les situations.",
+    good:'"Combien de fois par an consommez-vous du yaourt ?\n□ Jamais  □ 1 à 5 fois  □ 6 à 12 fois  □ 13 à 24 fois  □ Plus de 24 fois"' },
+  { num:"5", color:"#10b981", bg:"rgba(16,185,129,0.12)",
+    title:"Question indiscrète / sensible",
+    bad:'"Quel est votre revenu ?"  (question ouverte)',
+    why:"Poser directement la question du revenu met le répondant mal à l'aise et génère des refus ou des mensonges.",
+    good:'"Dans quelle tranche de revenu mensuel vous situez-vous ?\n□ Moins de 3000 DH  □ 3000-6000 DH  □ 6000-10000 DH  □ Plus de 10000 DH"' },
+  { num:"6", color:"#3b82f6", bg:"rgba(59,130,246,0.12)",
+    title:"Question à double objet dans les modalités",
+    bad:'"L\'huile que vous utilisez contient-elle du panthenol ou du paraben ?" Oui / Non',
+    why:"Le Oui/Non répond à quoi exactement ? Au panthenol ? Au paraben ? Aux deux ? Ambiguïté totale.",
+    good:'Séparer en 2 questions :\n"Votre huile contient-elle du panthenol ?" Oui/Non\n"Votre huile contient-elle du paraben ?" Oui/Non' },
+  { num:"7", color:"#ec4899", bg:"rgba(236,72,153,0.12)",
+    title:"Question ouverte sur profession / catégorie sociale",
+    bad:'"Quelle est votre profession ?"  (réponse libre)',
+    why:"Chaque personne répond différemment (ingénieur, prof, je travaille dans...). Impossible à regrouper.",
+    good:'"Quelle est votre situation professionnelle ?\n□ Salarié  □ Indépendant  □ Étudiant  □ Sans emploi  □ Autre"' },
+];
+
+function buildErrors() {
+  const container = document.getElementById('errors-list');
+  errors.forEach(e => {
+    const div = document.createElement('div');
+    div.className = 'error-card';
+    div.innerHTML = `
+      <div class="error-header" onclick="toggleError(this)">
+        <div class="error-num" style="background:${e.bg};color:${e.color}">${e.num}</div>
+        <div style="flex:1">
+          <div style="font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700">${e.title}</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="error-body">
+        <div class="bad-q"><strong>❌ Exemple d'erreur</strong>${e.bad}</div>
+        <div class="why-box"><strong>⚠️ Pourquoi c'est une erreur</strong>${e.why}</div>
+        <div class="good-q"><strong>✅ Correction proposée</strong>${e.good}</div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleError(el) {
+  const body = el.nextElementSibling;
+  const chevron = el.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ============ MÉTHODES CAS ============
+const methods = [
+  { num:"1", color:"#3b82f6", bg:"rgba(59,130,246,0.15)",
+    title:"Identifier la cible / segment client",
+    preview:"Qui sont les clients visés ?",
+    definition:"La cible est le groupe de consommateurs que l'entreprise choisit de servir. Elle est définie par des critères précis.",
+    keywords:["âge","sexe","revenu","niveau de vie","CSP","style de vie","actifs","jeunes","femmes","urbains","sportifs","seniors"],
+    strategies:[
+      {name:"Cible étroite", clue:"Mots comme 'exclusivement', 'uniquement', 'spécialisé pour', un seul groupe mentionné"},
+      {name:"Cible large", clue:"Mots comme 'toute la population', 'grand public', 'tous segments'"},
+      {name:"Plusieurs cibles", clue:"Plusieurs groupes mentionnés avec des offres différentes pour chacun"},
+    ],
+    efmExtract:"MODANISA : 'clientèle féminine marocaine âgée de 25 à 55 ans, classes moyenne et supérieure'",
+    efmAnswer:"Cible : femmes marocaines, 25-55 ans, classes moyenne et supérieure" },
+  { num:"2", color:"#f97316", bg:"rgba(249,115,22,0.15)",
+    title:"Identifier la stratégie de ciblage",
+    preview:"Concentré · Différencié · Indifférencié",
+    definition:"La stratégie de ciblage indique comment l'entreprise aborde le marché : un seul segment, plusieurs, ou tous à la fois.",
+    keywords:["seul segment","niche","haut de gamme","exclusif","plusieurs segments","offres différentes","tout le marché","même produit pour tous"],
+    strategies:[
+      {name:"Concentré", clue:"Un seul segment, offre unique, niche, spécialisation, haut de gamme exclusif"},
+      {name:"Différencié", clue:"Plusieurs segments, offres adaptées à chaque, produits différents pour différents groupes"},
+      {name:"Indifférencié", clue:"Tout le marché, même offre pour tous, produit universel, pas de différenciation"},
+    ],
+    efmExtract:"BIODINA : 'clientèle âgée de 25 à 50 ans, classes moyenne et supérieure, sensible au bien-être'",
+    efmAnswer:"Stratégie : Concentré — niche bio et bien-être, pas le grand public" },
+  { num:"3", color:"#10b981", bg:"rgba(16,185,129,0.15)",
+    title:"Identifier le positionnement",
+    preview:"Comment l'entreprise veut être perçue",
+    definition:"Le positionnement = la place voulue dans l'esprit du client par rapport aux concurrents. Il répond à : qu'est-ce qui nous différencie ?",
+    keywords:["qualité","premium","naturel","économique","innovant","local","authentique","luxe","accessible","leader","exclusif","artisanal"],
+    strategies:[
+      {name:"Prix / économique", clue:"Mots : prix bas, abordable, accessible, rapport qualité-prix"},
+      {name:"Qualité / premium", clue:"Mots : haut de gamme, supérieur, excellence, meilleure qualité"},
+      {name:"Origine / naturel", clue:"Mots : local, marocain, bio, naturel, sans conservateurs, terroir"},
+      {name:"Innovation", clue:"Mots : nouveau, technologie, moderne, pionnier, avant-garde"},
+    ],
+    efmExtract:"BIODINA : 'produits biologiques certifiés, valorisant l'origine naturelle des ingrédients, prix relativement élevée'",
+    efmAnswer:"Positionnement : qualité biologique + origine locale marocaine + prix premium" },
+  { num:"4", color:"#fbbf24", bg:"rgba(251,191,36,0.15)",
+    title:"Identifier la stratégie de prix",
+    preview:"Écrémage · Pénétration · Alignement",
+    definition:"La stratégie de prix indique comment l'entreprise fixe ses prix par rapport au marché et à ses objectifs.",
+    keywords:["prix élevé","premium","cher","luxe","prix bas","abordable","accessible","même prix","concurrents","parts de marché","lancement"],
+    strategies:[
+      {name:"Écrémage", clue:"Prix élevé, image de prestige, haut de gamme, innovation, produit exclusif"},
+      {name:"Pénétration", clue:"Prix bas, conquérir rapidement le marché, vendre en volume, attirer vite les clients"},
+      {name:"Alignement", clue:"Prix proche des concurrents, rester dans la norme du marché, pas de différenciation par le prix"},
+    ],
+    efmExtract:"Samsung Electronics : 'produits de moyenne gamme destinés à une grande partie de la population'",
+    efmAnswer:"Stratégie : alignement/pénétration — prix accessibles pour le grand public" },
+  { num:"5", color:"#a855f7", bg:"rgba(168,85,247,0.15)",
+    title:"Identifier la politique de produit",
+    preview:"Marque · Gamme · Qualité · Conditionnement",
+    definition:"La politique de produit regroupe toutes les décisions liées au produit lui-même : ce qu'il est, comment il se présente, quelle gamme il fait partie.",
+    keywords:["gamme","large","profond","marque","qualité","design","packaging","certifié","innovation","nouveau produit","extension"],
+    strategies:[
+      {name:"Marque forte", clue:"Nom, logo reconnaissable, réputation, notoriété mentionnés"},
+      {name:"Gamme large", clue:"Plusieurs lignes de produits, besoins différents couverts"},
+      {name:"Qualité premium", clue:"Certifications, matériaux, savoir-faire, finition"},
+      {name:"Extension de gamme", clue:"Ajout de nouveaux produits, nouvelles catégories"},
+    ],
+    efmExtract:"Samsung : 'vaste catalogue de produits, nombreux modèles de smartphones, tablettes'",
+    efmAnswer:"Politique produit : gamme large, extension continue vers nouvelles catégories" },
+  { num:"6", color:"#ec4899", bg:"rgba(236,72,153,0.15)",
+    title:"Identifier la stratégie de distribution",
+    preview:"Intensive · Sélective · Exclusive",
+    definition:"La politique de distribution indique par quels canaux et avec quelle couverture l'entreprise met son produit à disposition.",
+    keywords:["partout","maximum de points de vente","grande distribution","magasins spécialisés","revendeurs agréés","boutiques propres","Apple Store","concept store","en ligne","e-commerce"],
+    strategies:[
+      {name:"Intensive", clue:"Partout, maximum de points de vente, grande consommation, accessibilité maximale"},
+      {name:"Sélective", clue:"Certains points de vente choisis, revendeurs agréés, magasins spécialisés"},
+      {name:"Exclusive", clue:"Uniquement ses propres boutiques, contrôle total, concept store, distribution très limitée"},
+    ],
+    efmExtract:"JAOUDA : distribution à travers des concept stores bio et une plateforme en ligne",
+    efmAnswer:"Stratégie : sélective — points de vente spécialisés + vente en ligne" },
+];
+
+function buildMethods() {
+  const container = document.getElementById('methods-list');
+  methods.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'method-step';
+    const kwHTML = m.keywords.map(k=>`<span class="kw hot">${k}</span>`).join('');
+    const stratHTML = m.strategies.map(s=>`<div class="strategy-item"><div class="strategy-name">${s.name}</div><div class="strategy-clue">${s.clue}</div></div>`).join('');
+    div.innerHTML = `
+      <div class="method-header" onclick="toggleMethod(this)">
+        <div class="method-num" style="background:${m.bg};color:${m.color}">${m.num}</div>
+        <div class="method-info">
+          <div class="method-title">${m.title}</div>
+          <div class="method-preview">${m.preview}</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="method-body">
+        <div class="def-label">Définition</div>
+        <div class="def-text" style="margin-bottom:0.75rem">${m.definition}</div>
+        <div class="def-label">Mots-clés à repérer dans le texte</div>
+        <div class="keywords-list">${kwHTML}</div>
+        <div class="def-label" style="margin-top:0.75rem">Stratégies et leurs indices dans le texte</div>
+        <div class="strategy-grid">${stratHTML}</div>
+        <div class="exemple-efm">
+          <div class="efm-label">📄 Exemple tiré d'un EFM réel</div>
+          <div class="efm-extract">"${m.efmExtract}"</div>
+          <div class="efm-answer">→ ${m.efmAnswer}</div>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleMethod(el) {
+  const body = el.nextElementSibling;
+  const chevron = el.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ============ QUIZ ============
+const quizData = [
+  { q:"Le positionnement consiste à :", opts:["Choisir la bonne cible de clients","Établir une relation affective entre produit et consommateur","Proposer des solutions pour vendre le produit","Prendre une place dans l'esprit du consommateur"], ans:3, exp:"Le positionnement = occuper une place distincte dans l'esprit de la cible par rapport aux concurrents." },
+  { q:"Cibler, c'est :", opts:["Sélectionner un critère de segmentation","Sélectionner un positionnement","Sélectionner un segment de marché","Définir le mix marketing"], ans:2, exp:"Cibler = choisir le ou les segments que l'entreprise décide de servir." },
+  { q:"Les marques de qualité supérieure fortement promues ont les prix les plus bas.", opts:["Vrai","Faux"], ans:1, exp:"FAUX — les marques de qualité supérieure adoptent généralement une stratégie d'écrémage → prix élevés." },
+  { q:"Les entreprises qui proposent une innovation importante adoptent souvent un prix d'écrémage.", opts:["Vrai","Faux"], ans:0, exp:"VRAI — prix élevé au lancement pour rentabiliser l'innovation et asseoir une image premium." },
+  { q:"L'entreprise choisit un seul segment et propose son offre unique. C'est une stratégie de ciblage :", opts:["Indifférencié","Différencié","Concentré","Segmenté"], ans:2, exp:"Concentré = 1 seul segment, 1 offre unique → niche." },
+  { q:"L'entreprise ignore la segmentation et propose une offre unique pour tout le marché. C'est :", opts:["Concentré","Différencié","Indifférencié","Positionné"], ans:2, exp:"Indifférencié = même offre pour tous, on ignore les différences entre segments." },
+  { q:"La segmentation consiste à :", opts:["Découper le marché en groupes de fabricants similaires","Découper le marché en groupes hétérogènes de consommateurs","Retenir un critère pour former des groupes homogènes de clients","Choisir un segment à cibler"], ans:2, exp:"Segmenter = former des groupes HOMOGÈNES de consommateurs aux besoins similaires." },
+  { q:"Dans la pyramide de Maslow, quel besoin vient AVANT le besoin d'estime ?", opts:["Accomplissement","Appartenance","Physiologique","Sécurité"], ans:1, exp:"L'ordre est : Physiologique → Sécurité → Appartenance → Estime → Accomplissement. L'appartenance précède l'estime." },
+  { q:"Une motivation oblative, c'est :", opts:["Acheter pour se faire plaisir","Acheter pour montrer son identité","Acheter pour faire plaisir à quelqu'un d'autre","Acheter par habitude"], ans:2, exp:"Oblative = achat altruiste, pour offrir ou faire plaisir à autrui." },
+  { q:"Dans la méthode du prix psychologique, le prix retenu est :", opts:["Le prix le moins cher","Le prix le plus élevé","Le prix avec le % d'acheteurs le plus élevé","Le prix médian"], ans:2, exp:"Le prix psychologique = prix où le maximum de consommateurs sont prêts à acheter = % acheteurs le plus haut." },
+  { q:"La largeur d'une gamme représente :", opts:["Le nombre total de produits","Le nombre de lignes de produits","Le nombre de produits par ligne","Le chiffre d'affaires total"], ans:1, exp:"Largeur = nombre de lignes différentes. Profondeur = produits par ligne. Longueur = total." },
+  { q:"La stratégie de pénétration consiste à :", opts:["Fixer un prix élevé pour une image premium","Fixer un prix proche des concurrents","Fixer un prix bas pour conquérir rapidement des parts de marché","Différencier les prix selon les segments"], ans:2, exp:"Pénétration = prix bas → vendre vite, attirer beaucoup de clients, gagner des parts de marché." },
+  { q:"La distribution intensive signifie :", opts:["Vendre uniquement dans ses propres boutiques","Vendre dans quelques points de vente sélectionnés","Vendre dans un maximum de points de vente","Vendre uniquement en ligne"], ans:2, exp:"Intensive = présence maximale partout pour une accessibilité maximale (ex : Coca-Cola)." },
+  { q:"Un frein d'achat de type 'inhibition', c'est :", opts:["Une peur de ne pas savoir utiliser le produit","Un blocage psychologique ou sentiment de culpabilité","Un prix trop élevé","Un manque d'information"], ans:1, exp:"Inhibition = blocage interne, sentiment de culpabilité, retenue psychologique face à l'achat." },
+  { q:"Dans le processus d'achat, quelle étape vient après l'évaluation des alternatives ?", opts:["Recherche d'informations","Identification du besoin","Décision d'achat","Sentiment post-achat"], ans:2, exp:"Le processus : Besoin → Recherche → Évaluation → Décision → Post-achat." },
+];
+
+let quizAnswered = [];
+let quizScore = 0;
+
+function buildQuiz() {
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizScore = 0;
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  document.getElementById('score-box').classList.remove('show');
+  updateProgress();
+
+  quizData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = 'quiz-card-'+qi;
+    const optsHTML = q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQuiz(${qi},${oi})">${o}</button>`).join('');
+    card.innerHTML = `<div class="quiz-q"><span style="color:var(--text3);font-size:0.75rem">Q${qi+1}/${quizData.length} · </span>${q.q}</div><div class="quiz-options">${optsHTML}</div><div class="quiz-feedback" id="qf-${qi}"></div>`;
+    container.appendChild(card);
+  });
+}
+
+function answerQuiz(qi, oi) {
+  if(quizAnswered[qi]) return;
+  quizAnswered[qi] = true;
+
+  const card = document.getElementById('quiz-card-'+qi);
+  const opts = card.querySelectorAll('.quiz-opt');
+  const feedback = document.getElementById('qf-'+qi);
+  const correct = quizData[qi].ans;
+
+  opts.forEach((opt, i) => {
+    opt.classList.add('answered');
+    if(i === correct) opt.classList.add('correct');
+    else if(i === oi && i !== correct) opt.classList.add('wrong');
+  });
+
+  if(oi === correct) {
+    quizScore++;
+    feedback.textContent = '✅ ' + quizData[qi].exp;
+    feedback.className = 'quiz-feedback show ok';
+  } else {
+    feedback.textContent = '❌ ' + quizData[qi].exp;
+    feedback.className = 'quiz-feedback show nok';
+  }
+
+  updateProgress();
+
+  if(quizAnswered.every(a=>a)) {
+    setTimeout(() => {
+      const scoreBox = document.getElementById('score-box');
+      document.getElementById('score-num').textContent = quizScore+'/'+quizData.length;
+      scoreBox.classList.add('show');
+      scoreBox.scrollIntoView({behavior:'smooth'});
+    }, 600);
+  }
+}
+
+function updateProgress() {
+  const done = quizAnswered.filter(a=>a).length;
+  document.getElementById('quiz-progress').style.width = (done/quizData.length*100)+'%';
+}
+
+function restartQuiz() {
+  buildQuiz();
+  window.scrollTo(0,0);
+}
+
+// ============ INIT ============
+window.addEventListener('DOMContentLoaded', () => {
+  buildNotions();
+  buildColoniaTable();
+  buildInputRows();
+  buildErrors();
+  buildMethods();
+  buildQuiz();
+});
+</script>
+</body>
+</html>
